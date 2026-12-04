@@ -115,6 +115,33 @@ def test_index_still_forward_fills_if_no_data_in_range() -> None:
     assert all(value == 4.0 for value in df["value"].tolist())
 
 
+@pytest.mark.parametrize("zone", ["Europe/Brussels", "Europe/Amsterdam", "America/New_York", "Asia/Tokyo"])
+def test_index_forward_fills_from_before_the_look_back_window_in_a_timezone(zone: str) -> None:
+    # The last value lies more than one native period before `start`, so the look-back
+    # window is empty and the fallback search for an earlier value runs. In a zone whose
+    # earliest offset is not UTC, that search must not fail on its lower bound.
+    tz = ZoneInfo(zone)
+    index = DataFrameIndex(
+        pd.DataFrame(
+            {
+                "timestamp": pd.date_range("2026-08-01", periods=3, freq="MS", tz=tz),
+                "value": [1.0, 2.0, 3.0],
+            }
+        ),
+        resolution=dt.timedelta(days=1),
+        forward_fill=True,
+    )
+
+    df = index.get_values(
+        start=dt.datetime(2026, 12, 1, tzinfo=tz),
+        end=dt.datetime(2026, 12, 3, tzinfo=tz),
+        resolution=dt.timedelta(days=1),
+        timezone=tz,
+    )
+
+    assert df["value"].tolist() == [3.0, 3.0]
+
+
 def test_index_get_values_return_in_timezone_of_input() -> None:
     index = DataFrameIndex(
         pd.DataFrame(
