@@ -2,7 +2,6 @@ import datetime as dt
 from typing import cast
 
 import pandas as pd
-import pytest
 
 from energy_cost.index import FlatProfileIndex
 
@@ -20,15 +19,19 @@ def test_flat_profile_index_returns_a_constant_value_for_every_interval() -> Non
     assert all(value == 1.0 for value in df["value"])
 
 
-def test_flat_profile_index_raises_for_a_non_divisor_resolution() -> None:
+def test_flat_profile_index_emits_any_requested_resolution() -> None:
+    # A flat profile has no native resolution: the same constant value exists at
+    # every instant, so a coarser request than the index resolution is fine.
     index = FlatProfileIndex(resolution=dt.timedelta(minutes=15))
 
-    with pytest.raises(ValueError, match="is not a whole divisor"):
-        index.get_values(
-            start=dt.datetime(2026, 1, 1, tzinfo=dt.UTC),
-            end=dt.datetime(2026, 1, 2, tzinfo=dt.UTC),
-            resolution=dt.timedelta(hours=1),
-        )
+    df = index.get_values(
+        start=dt.datetime(2026, 1, 1, tzinfo=dt.UTC),
+        end=dt.datetime(2026, 1, 2, tzinfo=dt.UTC),
+        resolution=dt.timedelta(hours=1),
+    )
+
+    assert len(df) == 24
+    assert all(value == 1.0 for value in df["value"])
 
 
 def test_flat_profile_index_localizes_naive_timestamps_to_utc() -> None:
