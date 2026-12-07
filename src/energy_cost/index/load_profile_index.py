@@ -6,12 +6,6 @@ from energy_cost.resolution import Resolution, redistribute_to_resolution
 
 from .index import Index
 
-# Bound on the window _get_values is willing to process. Only the generic
-# forward-fill fallback in Index.get_values requests absurdly long ranges (back to
-# pd.Timestamp.min); truncating them is safe because periods without data yield NaN
-# whether or not they fall inside the window.
-_MAX_SOURCE_SPAN = dt.timedelta(days=365 * 20)
-
 
 class LoadProfileIndex(Index):
     """
@@ -33,10 +27,6 @@ class LoadProfileIndex(Index):
         super().__init__(resolution, forward_fill=forward_fill)
 
     def _get_values(self, start: dt.datetime, end: dt.datetime, timezone: dt.tzinfo) -> pd.DataFrame:
-        earliest = end - _MAX_SOURCE_SPAN
-        if start < earliest:
-            start = earliest
-
         load_profile_values = self.load_profile.get_values(start, end, self.source_resolution, timezone)
         data_profile_values = self.data_profile.get_values(start, end, self.source_resolution, timezone)
 

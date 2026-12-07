@@ -15,6 +15,10 @@ from ..resolution import (
     to_pandas_offset,
 )
 
+# How far back the forward-fill fallback is willing to search for the most recent
+# value before the requested range.
+_MAX_LOOKBACK = pd.Timedelta(days=365 * 20)
+
 
 class Index(RegistryMixin[str, "Index"], ABC):
     """An index used for calculating energy costs (€/MWh)."""
@@ -55,13 +59,29 @@ class Index(RegistryMixin[str, "Index"], ABC):
 
         if self.forward_fill and raw.empty:
             # No data in the look-back window; find the most recent value before start_ts.
+            # Rather than fetching everything since pd.Timestamp.min, double the look-back
+            # window until a value turns up, capped at _MAX_LOOKBACK. Only the latest value
+            # of the first non-empty window is used: all later windows were empty.
             # The lower bound is one day after pd.Timestamp.min: localizing pd.Timestamp.min
             # itself in a zone ahead of UTC puts it before the earliest representable moment.
             # No UTC offset reaches a day, so this is representable in every zone.
             earliest = cast(pd.Timestamp, pd.Timestamp.min + pd.Timedelta(days=1)).tz_localize(timezone)
-            fallback = self._get_values(earliest, fetch_start, timezone)
-            if not fallback.empty:
-                raw = fallback.tail(1).copy()
+            search_floor = earliest if fetch_start <= earliest + _MAX_LOOKBACK else fetch_start - _MAX_LOOKBACK
+            look_back = native_resolution_offset
+            while True:
+                # Clamp before subtracting: once the window would reach the floor, probe
+                # the floor directly so the arithmetic stays representable.
+                probe_start = cast(
+                    pd.Timestamp,
+                    search_floor if fetch_start <= search_floor + look_back else fetch_start - look_back,
+                )
+                fallback = self._get_values(probe_start, fetch_start, timezone)
+                if not fallback.empty:
+                    raw = fallback.tail(1).copy()
+                    break
+                if probe_start <= search_floor:
+                    break
+                look_back = look_back * 2
 
         if not raw.empty and not self.forward_fill:
             # explicitly add a timestamp one native resolution after the last raw timestamp with value `nan`

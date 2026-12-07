@@ -142,6 +142,65 @@ def test_index_forward_fills_from_before_the_look_back_window_in_a_timezone(zone
     assert df["value"].tolist() == [3.0, 3.0]
 
 
+class RecordingIndex(Index):
+    """An index that records every probe range and yields a single old value."""
+
+    def __init__(self, value_timestamp: str):
+        super().__init__(resolution=dt.timedelta(minutes=15), forward_fill=True)
+        self.value_timestamp = pd.Timestamp(value_timestamp, tz="UTC")
+        self.probe_starts: list[pd.Timestamp] = []
+
+    def _get_values(self, start: pd.Timestamp, end: pd.Timestamp, timezone: dt.tzinfo) -> pd.DataFrame:
+        self.probe_starts.append(start)
+        if start <= self.value_timestamp:
+            return pd.DataFrame({"timestamp": [self.value_timestamp], "value": [42.0]})
+        return pd.DataFrame({"timestamp": pd.Series(dtype="datetime64[us, UTC]"), "value": pd.Series(dtype="float64")})
+
+
+def test_forward_fill_search_expands_the_look_back_window_by_doubling() -> None:
+    # The only value lies far before the requested range, so the fallback must keep
+    # widening its probe window until it finds it. The windows must double in size
+    # instead of reaching back to pd.Timestamp.min in one go.
+    index = RecordingIndex("2020-01-01")
+
+    df = index.get_values(
+        start=dt.datetime(2021, 6, 1, tzinfo=dt.UTC),
+        end=dt.datetime(2021, 6, 2, tzinfo=dt.UTC),
+        resolution=dt.timedelta(minutes=15),
+    )
+
+    assert all(value == 42.0 for value in df["value"].tolist())
+
+    # The first recorded range is the normal fetch; the probes after it start one native
+    # period before that fetch window and every next probe doubles the distance.
+    fetch_start = pd.Timestamp("2021-06-01", tz="UTC") - pd.Timedelta(minutes=15)
+    distances = [(fetch_start - probe_start).total_seconds() for probe_start in index.probe_starts[1:]]
+    assert distances[0] == 15 * 60
+    assert all(b > a for a, b in zip(distances, distances[1:], strict=False))
+    assert all(b == 2 * a for a, b in zip(distances, distances[1:], strict=False))
+    # The search never reaches back before the bounded floor.
+    assert all(probe_start >= fetch_start - pd.Timedelta(days=365 * 20) for probe_start in index.probe_starts[1:])
+
+
+def test_forward_fill_gives_up_after_the_maximum_look_back() -> None:
+    # A value older than the maximum look-back must not be found, and the search
+    # must stop at the floor instead of probing ever wider windows.
+    index = RecordingIndex("1990-01-01")
+
+    df = index.get_values(
+        start=dt.datetime(2021, 6, 1, tzinfo=dt.UTC),
+        end=dt.datetime(2021, 6, 2, tzinfo=dt.UTC),
+        resolution=dt.timedelta(minutes=15),
+    )
+
+    assert all(pd.isna(df["value"].tolist()))
+    # The last probe reached exactly the maximum look-back floor, and the search
+    # stopped there instead of probing ever wider windows.
+    fetch_start = pd.Timestamp("2021-06-01", tz="UTC") - pd.Timedelta(minutes=15)
+    assert fetch_start - index.probe_starts[-1] == pd.Timedelta(days=365 * 20)
+    assert len(index.probe_starts) < 40
+
+
 def test_index_get_values_return_in_timezone_of_input() -> None:
     index = DataFrameIndex(
         pd.DataFrame(

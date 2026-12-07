@@ -7,12 +7,6 @@ from energy_cost.resolution import Resolution, align_datetime_to_tz, is_divisor,
 
 from .index import Index
 
-# Bound on the generated grid. Only the generic forward-fill fallback in
-# Index.get_values requests absurdly long ranges (back to pd.Timestamp.min); the
-# generated window is clamped so the grid stays bounded. Callers that need values
-# older than this are not realistic for a load profile (they have no data either).
-_MAX_GENERATION_SPAN = pd.Timedelta(days=365 * 20)
-
 
 class FlatProfileIndex(Index):
     """A constant load profile: every interval in the requested range weighs equally.
@@ -32,8 +26,7 @@ class FlatProfileIndex(Index):
         timezone: dt.tzinfo = dt.UTC,
     ) -> pd.DataFrame:
         # A flat profile has a value for every interval, ever, so it never needs the
-        # generic fetch/forward-fill machinery: its look-back fallback would generate
-        # an absurd range. The constant profile is emitted directly instead.
+        # generic fetch/forward-fill machinery: the constant profile is emitted directly.
         if not is_divisor(self.resolution, resolution):
             raise ValueError(
                 f"Requested resolution {resolution!r} is not a whole divisor "
@@ -54,9 +47,6 @@ class FlatProfileIndex(Index):
             start_ts = start_ts.tz_localize(dt.UTC)
         if end_ts.tzinfo is None:
             end_ts = end_ts.tz_localize(dt.UTC)
-        earliest = end_ts - _MAX_GENERATION_SPAN
-        if start_ts < earliest:
-            start_ts = cast(pd.Timestamp, earliest)
         timestamps = pd.date_range(
             start=start_ts.tz_convert("UTC"),
             end=end_ts.tz_convert("UTC"),
