@@ -182,9 +182,18 @@ def _read_profile_sheet(file_path: Path, profile: str) -> pd.DataFrame:
         raise SynergridPreprocessError(f"Missing CET/UTC column in parsed sheet for {file_path}.")
 
     if timestamp_col == "CET":
-        numeric = pd.to_numeric(data["CET"], errors="coerce")
-        data = data.assign(CET=numeric).dropna(subset=["CET"]).copy()
-        data["timestamp"] = pd.to_datetime(data["CET"], origin="1899-12-30", unit="D").dt.round("15min")
+        cet = data["CET"]
+        if pd.api.types.is_datetime64_any_dtype(cet):
+            # Newer Synergrid exports store CET as real datetime cells
+            # instead of Excel serial numbers.
+            timestamps = cet
+        else:
+            numeric = pd.to_numeric(cet, errors="coerce")
+            if numeric.notna().any():
+                timestamps = pd.to_datetime(numeric, origin="1899-12-30", unit="D").dt.round("15min")
+            else:
+                timestamps = pd.to_datetime(cet, errors="coerce")
+        data = data.assign(timestamp=timestamps).dropna(subset=["timestamp"]).copy()
         data["timestamp"] = data["timestamp"].dt.tz_localize(dt.timezone(dt.timedelta(hours=1))).dt.tz_convert(TZ)
     else:
         data = data.dropna(subset=["UTC"]).copy()
