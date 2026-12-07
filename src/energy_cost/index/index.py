@@ -54,14 +54,18 @@ class Index(RegistryMixin[str, "Index"], ABC):
         raw = self._get_values(fetch_start, end_ts, timezone)
 
         if self.forward_fill and raw.empty:
-            # No data in the look-back window; find the most recent value before start_ts.
-            # The lower bound is one day after pd.Timestamp.min: localizing pd.Timestamp.min
-            # itself in a zone ahead of UTC puts it before the earliest representable moment.
-            # No UTC offset reaches a day, so this is representable in every zone.
-            earliest = cast(pd.Timestamp, pd.Timestamp.min + pd.Timedelta(days=1)).tz_localize(timezone)
-            fallback = self._get_values(earliest, fetch_start, timezone)
-            if not fallback.empty:
-                raw = fallback.tail(1).copy()
+            # No data in the look-back window; find the most recent value before start_ts
+            # by probing backwards with a doubling look-back window: it starts at one
+            # native resolution period and doubles at most 10 times. Only the latest
+            # value of the first non-empty window is used: all later windows were empty.
+            look_back = native_resolution_offset
+            for _ in range(10):
+                probe_start = fetch_start - look_back
+                fallback = self._get_values(probe_start, fetch_start, timezone)
+                if not fallback.empty:
+                    raw = fallback.tail(1).copy()
+                    break
+                look_back = look_back * 2
 
         if not raw.empty and not self.forward_fill:
             # explicitly add a timestamp one native resolution after the last raw timestamp with value `nan`
