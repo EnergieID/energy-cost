@@ -156,7 +156,9 @@ class RecordingIndex(Index):
         self.probe_starts.append(start)
         if start <= self.value_timestamp:
             return pd.DataFrame({"timestamp": [self.value_timestamp], "value": [42.0]})
-        return pd.DataFrame({"timestamp": pd.Series(dtype="datetime64[us, UTC]"), "value": pd.Series(dtype="float64")})
+        # Same columns and dtypes as the non-empty return, so merging an empty result
+        # cannot fail on mismatched timestamp units across pandas versions.
+        return pd.DataFrame({"timestamp": [self.value_timestamp], "value": [42.0]}).iloc[:0]
 
 
 def test_forward_fill_search_expands_the_look_back_window_by_doubling() -> None:
