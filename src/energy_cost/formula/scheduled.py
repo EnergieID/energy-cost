@@ -92,7 +92,7 @@ class WhenClause(EnergyCostModel):
 
     def matches(self, timestamps: pd.Series) -> pd.Series:
         day_ints = {_PANDAS_DAYOFWEEK[d] for d in self.days}
-        day_mask: pd.Series = timestamps.dt.dayofweek.isin(day_ints)
+        day_mask: pd.Series = timestamps.dt.day_of_week.isin(day_ints)
 
         times: pd.Series = timestamps.dt.time
         time_mask: pd.Series = times >= self.start
