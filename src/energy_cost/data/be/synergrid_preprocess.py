@@ -339,7 +339,7 @@ def _parse_profile_year(profile: str, year: int) -> pd.DataFrame:
 def _read_existing(path: Path) -> pd.DataFrame:
     if not path.exists():
         return pd.DataFrame(columns=["timestamp", *REGIONS])
-    data = pd.read_csv(path)
+    data = pd.read_csv(path, float_precision="round_trip")
     if "timestamp" not in data.columns:
         raise SynergridPreprocessError(f"Missing timestamp column in existing CSV {path}.")
 
