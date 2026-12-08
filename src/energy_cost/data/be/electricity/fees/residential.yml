@@ -98,15 +98,19 @@
   consumption:
     excise:
       constant_cost: 46
+- start: 2026-11-01T00:00:00+01:00
+  consumption:
+    excise:
+      constant_cost: 42.20
 - start: 2027-01-01T00:00:00+01:00
   consumption:
     excise:
-      constant_cost: 43
+      constant_cost: 39.20
 - start: 2028-01-01T00:00:00+01:00
   consumption:
     excise:
-      constant_cost: 40
+      constant_cost: 36.20
 - start: 2029-01-01T00:00:00+01:00
   consumption:
     excise:
-      constant_cost: 38
+      constant_cost: 34.20
