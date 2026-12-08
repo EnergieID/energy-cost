@@ -17,6 +17,8 @@ The per-MWh transport value is derived from the annual "Exit HP Service - Firm" 
 
 Flemish fees are listed here: https://www.vlaanderen.be/belastingen-en-begroting/vlaamse-belastingen/energieheffingen
 Federal fees are listed here: https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/b91925cd-fbba-4da5-8b9a-06974300ff1e
+The 2026-2029 federal excise tariffs are set by the programmawet of 30 May 2026 (Belgisch Staatsblad 1 June 2026): https://www.ejustice.just.fgov.be/eli/wet/2026/05/30/2026003986
+The electricity tariffs were lowered again by the wet of 25 October 2026 (Belgisch Staatsblad 30 October 2026): https://emis.vito.be/sites/emis/files/legislation/91/2026/sb301026-1.pdf
 
 ## Refresh Synergrid profile data
 Synergrid load/solar profiles are preprocessed into CSV files and committed in the repository.
