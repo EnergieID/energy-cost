@@ -6,10 +6,12 @@ netbeheerder (grid operator) tariffs, government taxes and fees.
 
 ## Choices
 
-- We cover the standard household connection: electricity `> 1 x 10 A t/m 3 x 25 A`
-  (bemeten) and gas meter `G4/G6` with a standaardjaarverbruik (SJV) of
-  500 - 4.000 m³. Dutch netbeheer tariffs are fixed amounts per year that depend
-  on the connection capacity; other connection categories are not included yet.
+- We cover all kleinverbruik connection categories for electricity (`1x6A geschakeld`
+  up to `3x80A`) and gas (`G4/G6` with any standaardjaarverbruik (sjv), up to `G25`,
+  plus Enexis' `G25 met EVHI`). Distributor tariffs are fixed amounts per year that
+  depend on the category, dispatched via `by_connection_category`; the meter's
+  `connection_category` must be one of the labels in `__init__.py`. Unmetered
+  (onbemeten) connections have no meter and are not included.
 - The energiebelasting (energy tax) bands for gas are expressed per m³, as in
   Dutch law and on Dutch bills. **Gas meter values for the `nl` region must
   therefore be in m³**, unlike the Belgian gas data which is per MWh.
@@ -45,10 +47,11 @@ Energy tax (energiebelasting) and vermindering, from the Belastingdienst
 - https://www.energieteller.nl/energiebelasting/
 
 Netbeheerder tariffs, set yearly by the ACM, published in the netbeheerders'
-tarievenbladen:
+tarievenbladen (per connection category):
 - Liander: https://www.liander.nl/tarieven (Jaarlijkse netwerkkosten stroom/gas)
-- Stedin: https://www.stedin.net/tarieven
-- Enexis: https://www.enexis.nl/tarieven
+- Stedin: https://www.stedin.net/tarieven (Tarieven elektriciteit/gas kleinverbruik)
+- Enexis: https://www.enexis.nl/tarieven (Maandelijkse netwerkkosten; totals incl. btw,
+  modelled as the excl.-btw total per category)
 - ACM: https://www.acm.nl/nl/energie/elektriciteit-en-gas/tarieven-energie/netbeheertarieven
 
 More on how a Dutch energy bill is built up:

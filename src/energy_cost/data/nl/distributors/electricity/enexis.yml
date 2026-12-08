@@ -1,15 +1,55 @@
-# Enexis netbeheer tarieven, aansluitcategorie "> 1 x 10A t/m 3 x 25A"
-# (bemeten). Enexis publishes the total network costs incl. btw only, so the
-# excl.-btw total is the published amount divided by 1.21.
+# Enexis netbeheer tarieven per aansluitcategorie, bemeten
+# kleinverbruik. Enexis publishes the total network costs incl. btw only,
+# so the excl.-btw total is the published amount divided by 1.21.
 # Sources: Maandelijkse netwerkkosten elektriciteit 2025/2026,
 # https://www.enexis.nl/tarieven
 - start: "2025-01-01T00:00:00+01:00"
   fixed:
     network_costs:
-      period: P1Y
-      constant_cost: 393.3223
+      by_connection_category:
+        "t/m 1x10A":
+          period: P1Y
+          constant_cost: 115.6694
+        ">1x10A t/m 3x25A":
+          period: P1Y
+          constant_cost: 393.3223
+        "3x35A":
+          period: P1Y
+          constant_cost: 1676.1322
+        "3x40A":
+          period: P1Y
+          constant_cost: 1676.1322
+        "3x50A":
+          period: P1Y
+          constant_cost: 2469.1901
+        "3x63A":
+          period: P1Y
+          constant_cost: 3262.3719
+        "3x80A":
+          period: P1Y
+          constant_cost: 4055.5868
 - start: "2026-01-01T00:00:00+01:00"
   fixed:
     network_costs:
-      period: P1Y
-      constant_cost: 393.251
+      by_connection_category:
+        "t/m 1x10A":
+          period: P1Y
+          constant_cost: 126.0744
+        ">1x10A t/m 3x25A":
+          period: P1Y
+          constant_cost: 393.251
+        "3x35A":
+          period: P1Y
+          constant_cost: 1629.124
+        "3x40A":
+          period: P1Y
+          constant_cost: 1629.124
+        "3x50A":
+          period: P1Y
+          constant_cost: 2392.314
+        "3x63A":
+          period: P1Y
+          constant_cost: 3156.6198
+        "3x80A":
+          period: P1Y
+          constant_cost: 3919.1901

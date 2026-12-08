@@ -21,11 +21,18 @@ _YEAR_START = dt.datetime(2026, 1, 1, tzinfo=CET)
 _YEAR_END = dt.datetime(2027, 1, 1, tzinfo=CET)
 
 
-def _yearly_meter(total: float, *, resolution: str = "15min") -> Meter:
+ELEC_CATEGORY = ">1x10A t/m 3x25A"
+GAS_CATEGORY = "G4/G6 (sjv 500-4000 m3)"
+
+
+def _yearly_meter(total: float, *, category: str, resolution: str = "15min") -> Meter:
     """A meter with a constant flow adding up to *total* MWh (electricity) or m3 (gas) over 2026."""
     timestamps = pd.date_range(_YEAR_START, _YEAR_END, freq=resolution, inclusive="left")
     value = total / len(timestamps)
-    return Meter(measurements=TimeseriesFrame(pd.DataFrame({"timestamp": timestamps, "value": value})))
+    return Meter(
+        measurements=TimeseriesFrame(pd.DataFrame({"timestamp": timestamps, "value": value})),
+        connection_category=category,
+    )
 
 
 def _total(result: pd.DataFrame, category: str) -> float:
@@ -48,7 +55,7 @@ def test_electricity_netbeheer_fixed_costs(distributor_key: str, expected_fixed:
         customer_type=CustomerType.RESIDENTIAL,
         distributor_key=distributor_key,
     )
-    result = contract.apply(_yearly_meter(total=2), start=_YEAR_START, end=_YEAR_END)
+    result = contract.apply(_yearly_meter(total=2, category=ELEC_CATEGORY), start=_YEAR_START, end=_YEAR_END)
     assert _total(result, "distributor") == pytest.approx(expected_fixed, abs=0.001)
 
 
@@ -60,7 +67,7 @@ def test_electricity_energy_tax_and_reduction() -> None:
         customer_type=CustomerType.RESIDENTIAL,
         distributor_key="liander",
     )
-    result = contract.apply(_yearly_meter(total=2), start=_YEAR_START, end=_YEAR_END)
+    result = contract.apply(_yearly_meter(total=2, category=ELEC_CATEGORY), start=_YEAR_START, end=_YEAR_END)
 
     excise = result[("fees", "consumption", "excise")].sum()
     assert excise == pytest.approx(2000 * 0.09161, rel=1e-6)
@@ -83,7 +90,7 @@ def test_electricity_energy_tax_higher_band() -> None:
         customer_type=CustomerType.NON_RESIDENTIAL,
         distributor_key="liander",
     )
-    result = contract.apply(_yearly_meter(total=60), start=_YEAR_START, end=_YEAR_END)
+    result = contract.apply(_yearly_meter(total=60, category=ELEC_CATEGORY), start=_YEAR_START, end=_YEAR_END)
 
     excise = result[("fees", "consumption", "excise")].sum()
     expected = (2.9 + 7.1) * 91.61 + 40 * 66.71 + 10 * 37.35
@@ -99,7 +106,7 @@ def test_gas_energy_tax_and_netbeheer() -> None:
         distributor_key="enexis",
     )
     total = 928
-    result = contract.apply(_yearly_meter(total=total), start=_YEAR_START, end=_YEAR_END)
+    result = contract.apply(_yearly_meter(total=total, category=GAS_CATEGORY), start=_YEAR_START, end=_YEAR_END)
 
     excise = result[("fees", "consumption", "excise")].sum()
     assert excise == pytest.approx(total * 0.60066, rel=1e-6)
@@ -119,8 +126,8 @@ def test_injection_is_not_taxed() -> None:
         distributor_key="liander",
     )
     result = contract.apply(
-        _yearly_meter(total=3),
-        injection=_yearly_meter(total=1.5),
+        _yearly_meter(total=3, category=ELEC_CATEGORY),
+        injection=_yearly_meter(total=1.5, category=ELEC_CATEGORY),
         start=_YEAR_START,
         end=_YEAR_END,
     )
