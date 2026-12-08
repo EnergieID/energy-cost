@@ -22,3 +22,7 @@
   consumption:
     transport:
       constant_cost: 1.56
+- start: "2027-01-01T00:00:00+01:00"
+  consumption:
+    transport:
+      constant_cost: 1.62

@@ -12,7 +12,8 @@ More info on how the Belgian energy market is structured: https://www.creg.be/nl
 
 Distributor tariffs are parsed from the yearly updated Excel sheets at https://www.vlaamsenutsregulator.be/elektriciteit-en-aardgas/nettarieven/hoeveel-bedragen-de-distributienettarieven
 Regulations on how these tariffs work exactly are explained here: https://assets.vlaamsenutsregulator.be/2025-11/Tariefmethodologie%20reguleringsperiode%202025-2028%20-%20BESL-2024-41.pdf
-Fluxys transport tariffs (gas) are listed here: https://www.fluxys.com/nl/natural-gas-and-biomethane/empowering-you/tariffs/tariff_fluxys-belgium-domestic-2026
+Fluxys transport tariffs (gas) are listed here: https://www.fluxys.com/en/natural-gas-and-biomethane/empowering-you/tariffs/tariff_fluxys-belgium-domestic-2027
+The per-MWh transport value is derived from the annual "Exit HP Service - Firm" tariff (€/kWh/h/year), scaled by the ratio to the 2026 value that corresponds to 1.56 €/MWh.
 
 Flemish fees are listed here: https://www.vlaanderen.be/belastingen-en-begroting/vlaamse-belastingen/energieheffingen
 Federal fees are listed here: https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/b91925cd-fbba-4da5-8b9a-06974300ff1e
