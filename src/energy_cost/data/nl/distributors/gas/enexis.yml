@@ -1,0 +1,15 @@
+# Enexis netbeheer tarieven, gasmeter t/m G6 met standaardjaarverbruik
+# 500 - 4.000 m3 (bemeten). Enexis publishes the total network costs incl. btw
+# only, so the excl.-btw total is the published amount divided by 1.21.
+# Sources: Maandelijkse netwerkkosten gas 2025/2026,
+# https://www.enexis.nl/tarieven
+- start: "2025-01-01T00:00:00+01:00"
+  fixed:
+    network_costs:
+      period: P1Y
+      constant_cost: 203.3802
+- start: "2026-01-01T00:00:00+01:00"
+  fixed:
+    network_costs:
+      period: P1Y
+      constant_cost: 220.1328

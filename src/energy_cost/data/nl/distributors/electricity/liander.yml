@@ -1,0 +1,32 @@
+# Liander netbeheer tarieven, aansluitcategorie "> 1 x 10A t/m 3 x 25A"
+# (bemeten kleinverbruikaansluiting). Fixed amounts per year, excl. btw.
+# Sources: Jaarlijkse netwerkkosten stroom 2025/2026,
+# https://www.liander.nl/tarieven
+- start: "2025-01-01T00:00:00+01:00"
+  fixed:
+    connection:
+      period: P1Y
+      constant_cost: 38.9455
+    transport_fixed:
+      period: P1Y
+      constant_cost: 17.9945
+    transport_capacity:
+      period: P1Y
+      constant_cost: 289.08
+    metering:
+      period: P1Y
+      constant_cost: 30.6235
+- start: "2026-01-01T00:00:00+01:00"
+  fixed:
+    connection:
+      period: P1Y
+      constant_cost: 41.172
+    transport_fixed:
+      period: P1Y
+      constant_cost: 17.9945
+    transport_capacity:
+      period: P1Y
+      constant_cost: 297.84
+    metering:
+      period: P1Y
+      constant_cost: 38.0695

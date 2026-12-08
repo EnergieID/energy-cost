@@ -1,0 +1,41 @@
+# Energiebelasting op aardgas, stapeltarief per kalenderjaar (band_period P1Y).
+# Bands in m3/yr, rates in EUR/m3, excl. btw. Meter values for nl gas must be
+# in m3.
+- start: "2025-01-01T00:00:00+01:00"
+  consumption:
+    excise:
+      band_period: P1Y
+      bands:
+        - up_to: 1000
+          formula:
+            constant_cost: 0.57816
+        - up_to: 170000
+          formula:
+            constant_cost: 0.57816
+        - up_to: 1000000
+          formula:
+            constant_cost: 0.31573
+        - up_to: 10000000
+          formula:
+            constant_cost: 0.20347
+        - formula:
+            constant_cost: 0.05385
+- start: "2026-01-01T00:00:00+01:00"
+  consumption:
+    excise:
+      band_period: P1Y
+      bands:
+        - up_to: 1000
+          formula:
+            constant_cost: 0.60066
+        - up_to: 170000
+          formula:
+            constant_cost: 0.60066
+        - up_to: 1000000
+          formula:
+            constant_cost: 0.33085
+        - up_to: 10000000
+          formula:
+            constant_cost: 0.21396
+        - formula:
+            constant_cost: 0.05313

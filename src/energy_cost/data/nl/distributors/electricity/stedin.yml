@@ -1,0 +1,32 @@
+# Stedin netbeheer tarieven, aansluitcategorie "> 1 x 10A t/m 3 x 25A".
+# Fixed amounts per year, excl. btw.
+# Sources: Tarieven 2025/2026 elektriciteit kleinverbruik,
+# https://www.stedin.net/tarieven
+- start: "2025-01-01T00:00:00+01:00"
+  fixed:
+    connection:
+      period: P1Y
+      constant_cost: 44.5
+    transport_fixed:
+      period: P1Y
+      constant_cost: 18.0
+    transport_capacity:
+      period: P1Y
+      constant_cost: 292.0
+    metering:
+      period: P1Y
+      constant_cost: 37.06
+- start: "2026-01-01T00:00:00+01:00"
+  fixed:
+    connection:
+      period: P1Y
+      constant_cost: 46.15
+    transport_fixed:
+      period: P1Y
+      constant_cost: 18.0
+    transport_capacity:
+      period: P1Y
+      constant_cost: 291.76
+    metering:
+      period: P1Y
+      constant_cost: 38.11

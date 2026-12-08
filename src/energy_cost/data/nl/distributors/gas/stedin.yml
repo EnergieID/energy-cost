@@ -1,0 +1,32 @@
+# Stedin netbeheer tarieven, gasmeter G4/G6 met standaardjaarverbruik
+# 500 - 4.000 m3. Fixed amounts per year, excl. btw.
+# Sources: Tarieven 2025/2026 gas kleinverbruik,
+# https://www.stedin.net/tarieven
+- start: "2025-01-01T00:00:00+01:00"
+  fixed:
+    connection:
+      period: P1Y
+      constant_cost: 48.43
+    transport_fixed:
+      period: P1Y
+      constant_cost: 18.0
+    transport_capacity:
+      period: P1Y
+      constant_cost: 120.8694
+    metering:
+      period: P1Y
+      constant_cost: 27.11
+- start: "2026-01-01T00:00:00+01:00"
+  fixed:
+    connection:
+      period: P1Y
+      constant_cost: 47.52
+    transport_fixed:
+      period: P1Y
+      constant_cost: 18.0
+    transport_capacity:
+      period: P1Y
+      constant_cost: 133.4256
+    metering:
+      period: P1Y
+      constant_cost: 27.88
