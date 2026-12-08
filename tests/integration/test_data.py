@@ -13,13 +13,16 @@ YAML-structure mismatches and formula evaluation failures.
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Iterator
 
 import isodate
 import pandas as pd
 import pytest
+from pydantic import BaseModel
 
 from energy_cost.contract import Contract
 from energy_cost.data import ConnectionType, CustomerType, RegionalData
+from energy_cost.formula import ConnectionCategoryFormula
 from energy_cost.meter import Meter, TimeseriesFrame
 
 # ---------------------------------------------------------------------------
@@ -166,3 +169,54 @@ def test_regression_gas_gives_correct_fees_in_october() -> None:
         assert not row.empty, f"No data for month {month}"
         assert row[("fees", "consumption", "energy_contribution")].iloc[0] == pytest.approx(0.9978)
         assert row[("fees", "consumption", "excise")].iloc[0] == pytest.approx(8.23)
+
+
+# ---------------------------------------------------------------------------
+# Regional declarations: energy unit and connection categories
+# ---------------------------------------------------------------------------
+
+
+_REGION_KEYS = sorted(key for key, _ in RegionalData.items())
+
+
+@pytest.mark.parametrize(
+    "region,connection_type",
+    [pytest.param(r, ct, id=f"{r}/{ct}") for r, ct in _REGION_KEYS],
+)
+def test_every_region_declares_energy_unit(region: str, connection_type: ConnectionType) -> None:
+    """Each region/carrier declares the unit meter values must be in."""
+    regional = RegionalData.get((region, connection_type))
+
+    assert regional.energy_unit is not None, f"{region}/{connection_type.value} must declare an energy_unit"
+    assert isinstance(regional.energy_unit, str) and regional.energy_unit
+
+
+def _iter_models(value: object) -> Iterator[BaseModel]:
+    if isinstance(value, BaseModel):
+        yield value
+        for field_value in value.__dict__.values():
+            yield from _iter_models(field_value)
+    elif isinstance(value, dict):
+        for item in value.values():
+            yield from _iter_models(item)
+    elif isinstance(value, (list, tuple, set)):
+        for item in value:
+            yield from _iter_models(item)
+
+
+@pytest.mark.parametrize(
+    "region,connection_type",
+    [pytest.param(r, ct, id=f"{r}/{ct}") for r, ct in _REGION_KEYS],
+)
+def test_connection_categories_used_in_data_are_declared(region: str, connection_type: ConnectionType) -> None:
+    """Every category dispatched on in the region's data must be in the declared set."""
+    regional = RegionalData.get((region, connection_type))
+
+    used: set[str] = set()
+    for tariff in [*regional.fees.values(), *regional.distributors.values()]:
+        for model in _iter_models(tariff):
+            if isinstance(model, ConnectionCategoryFormula):
+                used |= set(model.by_connection_category) - {"default"}
+
+    declared = regional.connection_categories or set()
+    assert used <= declared, f"{region}/{connection_type.value}: categories used {sorted(used)} not all declared"

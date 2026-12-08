@@ -31,6 +31,7 @@ data = RegionalData(
         window_periods=12,
     ),
     timezone=_TIMEZONE,
+    energy_unit="MWh",
 )
 
 registry = {("be_flanders", ConnectionType.ELECTRICITY): data}

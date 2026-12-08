@@ -8,6 +8,7 @@ from energy_cost.tax import Tax
 _DIR = Path(__file__).parent
 _TIMEZONE = ZoneInfo("Europe/Amsterdam")
 _CUSTOMER_TYPES = (CustomerType.RESIDENTIAL, CustomerType.NON_RESIDENTIAL)
+_ENERGY_UNITS = {ConnectionType.ELECTRICITY: "MWh", ConnectionType.GAS: "m3"}
 
 
 def _regional_data(connection_type: ConnectionType) -> RegionalData:
@@ -21,6 +22,7 @@ def _regional_data(connection_type: ConnectionType) -> RegionalData:
         distributors={path.stem: Tariff.from_yaml(path) for path in sorted(distributors_dir.glob("*.yml"))},
         taxes=Tax.from_yaml(_DIR / "taxes.yml"),
         timezone=_TIMEZONE,
+        energy_unit=_ENERGY_UNITS[connection_type],
     )
 
 

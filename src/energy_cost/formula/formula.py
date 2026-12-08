@@ -2,6 +2,7 @@ from typing import Annotated, cast
 
 from pydantic import Discriminator, Tag
 
+from .connection_category import ConnectionCategoryFormula
 from .index import IndexFormula
 from .metertype import MeterTypeFormula
 from .minmax import MaximumFormula, MinimumFormula
@@ -29,6 +30,8 @@ def _formula_discriminator(v: object) -> str | None:
             return "maximum"
         if "by_meter_type" in d:
             return "meter_type"
+        if "by_connection_category" in d:
+            return "connection_category"
         if "period" in d:
             return "periodic"
         if "schedule" in d:
@@ -50,6 +53,7 @@ Formula = Annotated[
     | Annotated[TieredFormula, Tag("tiered")]
     | Annotated[MinimumFormula, Tag("minimum")]
     | Annotated[MaximumFormula, Tag("maximum")]
-    | Annotated[MeterTypeFormula, Tag("meter_type")],
+    | Annotated[MeterTypeFormula, Tag("meter_type")]
+    | Annotated[ConnectionCategoryFormula, Tag("connection_category")],
     Discriminator(_formula_discriminator),
 ]

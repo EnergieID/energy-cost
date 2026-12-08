@@ -54,6 +54,10 @@ class RegionalData(EnergyCostModel, RegistryMixin[tuple[str, ConnectionType], "R
     """Timezone in which the region's tariffs are defined."""
     capacity_rule: CapacityRule | None = None
     """How peak capacity is billed in the region, if it is."""
+    connection_categories: set[str] | None = None
+    """Valid meter connection category labels for this region; `None` if the region does not tariff per category."""
+    energy_unit: str | None = None
+    """Unit meter values must be in for this carrier (e.g. `"MWh"` or `"m3"`); declared only, no conversion is done."""
 
     @classmethod
     def _registry(cls) -> dict[tuple[str, ConnectionType], "RegionalData"]:

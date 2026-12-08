@@ -21,13 +21,19 @@ netbeheerder (grid operator) tariffs, government taxes and fees.
   residential electricity fees.
 - The salderingsregeling (net metering) means returned electricity carries no
   energy tax and no VAT; this is modelled with a 0% tax rate on injection.
-  From 2027 the salderingsregeling ends, but suppliers refund the
-  energiebelasting over returned electricity, so the net effect is unchanged.
+  From 1 January 2027 the salderingsregeling ends: suppliers charge
+  energiebelasting and VAT over *all* delivered electricity, while returned
+  electricity earns a terugleververgoeding worth at least 50% of the *kale*
+  leveringstarief (excl. energiebelasting, VAT and network costs) until 2030 —
+  no energy tax is refunded. From 2027 the model is therefore exactly right as
+  is: energiebelasting over gross consumption, 0% tax on injection.
   Supplier-side injection tariffs and terugleverkosten are out of scope here.
-- Under the salderingsregeling the energiebelasting is legally due over *net*
-  consumption (consumption minus return). The model bills the excise fee over
-  gross consumption; feed it net consumption data if you want the saldering
-  effect, or handle the netting at the contract level.
+- Until 2027 the salderingsregeling applies and the energiebelasting is legally
+  due over *net* consumption (consumption minus return). The model does not net;
+  to model that period, feed it net consumption data or handle the netting at
+  the contract level. (Netting via mirrored injection-side fees only works for
+  flat rates; the energiebelasting is tiered, so band placement on net volume
+  cannot be reproduced that way.)
 - There is no peak-capacity tariff for small consumers in the Netherlands, so
   no capacity rule is registered for the `nl` region.
 
