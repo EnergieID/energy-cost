@@ -3,8 +3,6 @@
     period: P1Y
     maximum:
     - period: P1Y
-      constant_cost: 97.426091
-    - period: P1Y
       minimum:
       - capacity_based: true
         constant_cost: 38970.4364
@@ -35,8 +33,6 @@
     period: P1Y
     maximum:
     - period: P1Y
-      constant_cost: 122.183308
-    - period: P1Y
       minimum:
       - capacity_based: true
         constant_cost: 48873.3232
@@ -66,8 +62,6 @@
   capacity:
     period: P1Y
     maximum:
-    - period: P1Y
-      constant_cost: 122.617346
     - period: P1Y
       minimum:
       - capacity_based: true
