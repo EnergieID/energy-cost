@@ -19,6 +19,8 @@ class CapacityRule(EnergyCostModel):
     """Period whose highest measured power is billed, e.g. a month."""
     window_periods: int | None = Field(default=None, json_schema_extra=ADVANCED)
     """Number of billing periods to average the peaks over, e.g. 12 for a moving year."""
+    minimum: float | None = Field(default=None, json_schema_extra=ADVANCED)
+    """Lowest power (MW) a billing-period peak counts as, applied before averaging."""
 
     def apply(
         self,
@@ -50,7 +52,11 @@ class CapacityRule(EnergyCostModel):
 
         data = data.set_index("timestamp").resample(to_pandas_freq(self.billing_period)).max().reset_index()
 
-        # 4. apply rolling average if window_periods is set
+        # 4. each billing-period peak counts as at least the minimum (e.g. 2.5 kW in the Flemish capacity tariff)
+        if self.minimum is not None:
+            data["value"] = data["value"].clip(lower=self.minimum)
+
+        # 5. apply rolling average if window_periods is set
         if self.window_periods is not None:
             data["value"] = data["value"].rolling(window=self.window_periods, min_periods=1).mean()
 
