@@ -159,23 +159,18 @@ def build_entry(year: int, tariffs: dict) -> dict:
         "start": datetime(year, 1, 1, 0, 0, 0, tzinfo=CET),
         "capacity": {
             "period": "P1Y",
-            "maximum": [
+            "minimum": [
                 {
+                    "capacity_based": True,
+                    "constant_cost": tariffs["capacity_per_year"],
                     "period": "P1Y",
-                    "minimum": [
-                        {
-                            "capacity_based": True,
-                            "constant_cost": tariffs["capacity_per_year"],
-                            "period": "P1Y",
-                            "kind": "unit_periodic",
-                        },
-                        {
-                            "by_meter_type": {
-                                "default": {"constant_cost": tariffs["max_capacity_normaal"]},
-                                "night_only": {"constant_cost": tariffs["max_capacity_nacht"]},
-                            },
-                        },
-                    ],
+                    "kind": "unit_periodic",
+                },
+                {
+                    "by_meter_type": {
+                        "default": {"constant_cost": tariffs["max_capacity_normaal"]},
+                        "night_only": {"constant_cost": tariffs["max_capacity_nacht"]},
+                    },
                 },
             ],
         },

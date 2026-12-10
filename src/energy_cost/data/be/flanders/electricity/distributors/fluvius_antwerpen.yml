@@ -1,18 +1,16 @@
 - start: '2024-01-01T00:00:00+01:00'
   capacity:
     period: P1Y
-    maximum:
-    - period: P1Y
-      minimum:
-      - capacity_based: true
-        constant_cost: 37964.023400000005
-        period: P1Y
-        kind: unit_periodic
-      - by_meter_type:
-          default:
-            constant_cost: 152.92710000000002
-          night_only:
-            constant_cost: 164.1211
+    minimum:
+    - capacity_based: true
+      constant_cost: 37964.023400000005
+      period: P1Y
+      kind: unit_periodic
+    - by_meter_type:
+        default:
+          constant_cost: 152.92710000000002
+        night_only:
+          constant_cost: 164.1211
   consumption:
     transmission:
       constant_cost: 9.9845
@@ -31,18 +29,16 @@
 - start: '2025-01-01T00:00:00+01:00'
   capacity:
     period: P1Y
-    maximum:
-    - period: P1Y
-      minimum:
-      - capacity_based: true
-        constant_cost: 50242.0153
-        period: P1Y
-        kind: unit_periodic
-      - by_meter_type:
-          default:
-            constant_cost: 271.1067
-          night_only:
-            constant_cost: 280.6552
+    minimum:
+    - capacity_based: true
+      constant_cost: 50242.0153
+      period: P1Y
+      kind: unit_periodic
+    - by_meter_type:
+        default:
+          constant_cost: 271.1067
+        night_only:
+          constant_cost: 280.6552
   consumption:
     transmission:
       constant_cost: 22.8362
@@ -61,18 +57,16 @@
 - start: '2026-01-01T00:00:00+01:00'
   capacity:
     period: P1Y
-    maximum:
-    - period: P1Y
-      minimum:
-      - capacity_based: true
-        constant_cost: 49403.6563
-        period: P1Y
-        kind: unit_periodic
-      - by_meter_type:
-          default:
-            constant_cost: 277.11409999999995
-          night_only:
-            constant_cost: 282.211
+    minimum:
+    - capacity_based: true
+      constant_cost: 49403.6563
+      period: P1Y
+      kind: unit_periodic
+    - by_meter_type:
+        default:
+          constant_cost: 277.11409999999995
+        night_only:
+          constant_cost: 282.211
   consumption:
     transmission:
       constant_cost: 23.4492
