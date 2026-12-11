@@ -1,20 +1,16 @@
 - start: '2024-01-01T00:00:00+01:00'
   capacity:
     period: P1Y
-    maximum:
-    - period: P1Y
-      constant_cost: 104.49329675
-    - period: P1Y
-      minimum:
-      - capacity_based: true
-        constant_cost: 41797.318699999996
-        period: P1Y
-        kind: unit_periodic
-      - by_meter_type:
-          default:
-            constant_cost: 150.85060000000001
-          night_only:
-            constant_cost: 161.9499
+    minimum:
+    - capacity_based: true
+      constant_cost: 41797.318699999996
+      period: P1Y
+      kind: unit_periodic
+    - by_meter_type:
+        default:
+          constant_cost: 150.85060000000001
+        night_only:
+          constant_cost: 161.9499
   consumption:
     transmission:
       constant_cost: 11.2593
@@ -33,20 +29,16 @@
 - start: '2025-01-01T00:00:00+01:00'
   capacity:
     period: P1Y
-    maximum:
-    - period: P1Y
-      constant_cost: 142.33098975000001
-    - period: P1Y
-      minimum:
-      - capacity_based: true
-        constant_cost: 56932.3959
-        period: P1Y
-        kind: unit_periodic
-      - by_meter_type:
-          default:
-            constant_cost: 257.17819999999995
-          night_only:
-            constant_cost: 269.6937
+    minimum:
+    - capacity_based: true
+      constant_cost: 56932.3959
+      period: P1Y
+      kind: unit_periodic
+    - by_meter_type:
+        default:
+          constant_cost: 257.17819999999995
+        night_only:
+          constant_cost: 269.6937
   consumption:
     transmission:
       constant_cost: 26.6881
@@ -65,20 +57,16 @@
 - start: '2026-01-01T00:00:00+01:00'
   capacity:
     period: P1Y
-    maximum:
-    - period: P1Y
-      constant_cost: 142.7489315
-    - period: P1Y
-      minimum:
-      - capacity_based: true
-        constant_cost: 57099.5726
-        period: P1Y
-        kind: unit_periodic
-      - by_meter_type:
-          default:
-            constant_cost: 264.42310000000003
-          night_only:
-            constant_cost: 271.0808
+    minimum:
+    - capacity_based: true
+      constant_cost: 57099.5726
+      period: P1Y
+      kind: unit_periodic
+    - by_meter_type:
+        default:
+          constant_cost: 264.42310000000003
+        night_only:
+          constant_cost: 271.0808
   consumption:
     transmission:
       constant_cost: 28.0823

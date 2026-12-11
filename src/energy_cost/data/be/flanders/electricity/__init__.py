@@ -29,6 +29,7 @@ data = RegionalData(
         measurement_period=isodate.parse_duration("PT15M"),
         billing_period=isodate.parse_duration("P1M"),
         window_periods=12,
+        minimum=0.0025,  # 2.5 kW: each monthly peak counts as at least 2.5 kW (VREG BESL-2024-41)
     ),
     timezone=_TIMEZONE,
 )

@@ -42,9 +42,6 @@ SHEET_TO_FILE: dict[str, str] = {
     "FZD": "fluvius_zenne_dijle",
 }
 
-# Minimum capacity threshold for the lower price band (2.5 kW = 0.0025 MW)
-MIN_CAPACITY_MW = 0.0025
-
 # ---------------------------------------------------------------------------
 # Layout detection
 #
@@ -114,7 +111,6 @@ def extract_tariffs(ws) -> dict:
 
     Values read from the LS piekmeting (digital meter) column:
       - capacity_per_year : EUR/MW/year  (converted from EUR/kW/year)
-      - min_band_cost      : EUR/month for the ≤0.0025 MW band
       - transmission       : EUR/MWh  (kWh-tarief netgebruik)
       - public_service_all : EUR/MWh  (ODV kWh-tarief normaal)
       - public_service_night: EUR/MWh (ODV kWh-tarief exclusief nacht)
@@ -137,7 +133,6 @@ def extract_tariffs(ws) -> dict:
 
     # Convert capacity: EUR/kW/year → EUR/MW/year
     cap_per_year = cap_kw_year * 1000
-    min_band = MIN_CAPACITY_MW * cap_per_year
 
     # max capacity kwh price, is the max kwh price minus the sum of the other kwh prices (transmission + odv + toeslagen)
     other_kwh_costs_normaal = kwh_net + odv_normaal + toeslagen
@@ -148,7 +143,6 @@ def extract_tariffs(ws) -> dict:
     # Convert EUR/kWh → EUR/MWh
     return {
         "capacity_per_year": cap_per_year,
-        "min_band_cost": min_band,
         "transmission": kwh_net * 1000,
         "public_service_all": odv_normaal * 1000,
         "public_service_night": odv_nacht * 1000,
@@ -165,27 +159,18 @@ def build_entry(year: int, tariffs: dict) -> dict:
         "start": datetime(year, 1, 1, 0, 0, 0, tzinfo=CET),
         "capacity": {
             "period": "P1Y",
-            "maximum": [
+            "minimum": [
                 {
+                    "capacity_based": True,
+                    "constant_cost": tariffs["capacity_per_year"],
                     "period": "P1Y",
-                    "constant_cost": tariffs["min_band_cost"],
+                    "kind": "unit_periodic",
                 },
                 {
-                    "period": "P1Y",
-                    "minimum": [
-                        {
-                            "capacity_based": True,
-                            "constant_cost": tariffs["capacity_per_year"],
-                            "period": "P1Y",
-                            "kind": "unit_periodic",
-                        },
-                        {
-                            "by_meter_type": {
-                                "default": {"constant_cost": tariffs["max_capacity_normaal"]},
-                                "night_only": {"constant_cost": tariffs["max_capacity_nacht"]},
-                            },
-                        },
-                    ],
+                    "by_meter_type": {
+                        "default": {"constant_cost": tariffs["max_capacity_normaal"]},
+                        "night_only": {"constant_cost": tariffs["max_capacity_nacht"]},
+                    },
                 },
             ],
         },
