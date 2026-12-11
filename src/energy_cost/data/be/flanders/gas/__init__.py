@@ -23,6 +23,7 @@ data = RegionalData(
     },
     taxes=Tax.from_yaml(_BELGIAN_DIR / "taxes.yml"),
     timezone=_TIMEZONE,
+    energy_unit="MWh",
 )
 
 registry = {("be_flanders", ConnectionType.GAS): data}

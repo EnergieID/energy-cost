@@ -1,0 +1,136 @@
+# Stedin netbeheer tarieven per gasmetercategorie (sjv = standaard-
+# jaarverbruik), fixed amounts per year, excl. btw. The transport fixed
+# fee is equal for all categories. Unmetered connections are not
+# included.
+# Sources: Tarieven 2025/2026 gas kleinverbruik,
+# https://www.stedin.net/tarieven
+- start: "2025-01-01T00:00:00+01:00"
+  fixed:
+    connection:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 48.43
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 48.43
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 48.43
+        "G10":
+          period: P1Y
+          constant_cost: 105.0
+        "G16":
+          period: P1Y
+          constant_cost: 105.0
+        "G25":
+          period: P1Y
+          constant_cost: 170.48
+    transport_fixed:
+      period: P1Y
+      constant_cost: 18.0
+    transport_capacity:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 60.4347
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 120.8694
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 241.7388
+        "G10":
+          period: P1Y
+          constant_cost: 402.898
+        "G16":
+          period: P1Y
+          constant_cost: 644.6368
+        "G25":
+          period: P1Y
+          constant_cost: 1007.245
+    metering:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 27.11
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 27.11
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 27.11
+        "G10":
+          period: P1Y
+          constant_cost: 69.11
+        "G16":
+          period: P1Y
+          constant_cost: 69.11
+        "G25":
+          period: P1Y
+          constant_cost: 237.68
+- start: "2026-01-01T00:00:00+01:00"
+  fixed:
+    connection:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 47.52
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 47.52
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 47.52
+        "G10":
+          period: P1Y
+          constant_cost: 103.04
+        "G16":
+          period: P1Y
+          constant_cost: 103.04
+        "G25":
+          period: P1Y
+          constant_cost: 167.29
+    transport_fixed:
+      period: P1Y
+      constant_cost: 18.0
+    transport_capacity:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 66.7128
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 133.4256
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 266.8512
+        "G10":
+          period: P1Y
+          constant_cost: 444.752
+        "G16":
+          period: P1Y
+          constant_cost: 711.6032
+        "G25":
+          period: P1Y
+          constant_cost: 1111.88
+    metering:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 27.88
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 27.88
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 27.88
+        "G10":
+          period: P1Y
+          constant_cost: 71.07
+        "G16":
+          period: P1Y
+          constant_cost: 71.07
+        "G25":
+          period: P1Y
+          constant_cost: 244.42

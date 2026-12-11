@@ -245,10 +245,14 @@ def test_concurrent_tasks_see_their_own_catalog() -> None:
 
 def test_region_registries_nest() -> None:
     flanders_gas = ("be_flanders", ConnectionType.GAS)
+    nl_electricity = ("nl", ConnectionType.ELECTRICITY)
+    nl_gas = ("nl", ConnectionType.GAS)
 
     assert flanders.electricity.registry == {_FLANDERS_ELECTRICITY: flanders.electricity.data}
     assert flanders.registry == {**flanders.electricity.registry, **flanders.gas.registry}
-    assert set(data.be.registry) == set(data.registry) == {_FLANDERS_ELECTRICITY, flanders_gas}
+    assert set(data.be.registry) == {_FLANDERS_ELECTRICITY, flanders_gas}
+    assert set(data.nl.registry) == {nl_electricity, nl_gas}
+    assert set(data.registry) == {nl_electricity, nl_gas, _FLANDERS_ELECTRICITY, flanders_gas}
 
 
 def test_catalog_copies_given_entries() -> None:
@@ -270,7 +274,7 @@ catalog = Catalog()
 with catalog.active():
     importlib.reload(energy_cost.data)
     assert list(catalog.regions.items()) == [], catalog.regions.items()
-assert len(Catalog.current().regions.items()) == 2
+assert len(Catalog.current().regions.items()) == 4
 """
     subprocess.run([sys.executable, "-c", script], check=True)
 

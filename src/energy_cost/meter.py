@@ -81,6 +81,8 @@ class Meter(BaseModel):
 
     direction: PowerDirection = PowerDirection.CONSUMPTION
     type: MeterType = MeterType.SINGLE_RATE
+    connection_category: str | None = None
+    """Connection category label used by regions that tariff per category; must match the region's declared categories."""
     measurements: TimeseriesFrame
     capacity: TimeseriesFrame | None = None
 
@@ -88,6 +90,7 @@ class Meter(BaseModel):
         return Meter(
             direction=self.direction,
             type=self.type,
+            connection_category=self.connection_category,
             measurements=self.measurements.align_to_timezone(timezone),
             capacity=self.capacity.align_to_timezone(timezone) if self.capacity is not None else None,
         )

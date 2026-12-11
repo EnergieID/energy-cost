@@ -1,4 +1,5 @@
 from .base import FormulaBase
+from .connection_category import ConnectionCategoryFormula
 from .formula import Formula
 from .index import IndexAdder, IndexFormula
 from .metertype import MeterTypeFormula
@@ -16,6 +17,7 @@ ScheduledFormulas.model_rebuild(_types_namespace={"Formula": Formula})
 MinimumFormula.model_rebuild(_types_namespace={"Formula": Formula})
 MaximumFormula.model_rebuild(_types_namespace={"Formula": Formula})
 MeterTypeFormula.model_rebuild(_types_namespace={"Formula": Formula})
+ConnectionCategoryFormula.model_rebuild(_types_namespace={"Formula": Formula})
 
 __all__ = [
     "Formula",
@@ -27,6 +29,7 @@ __all__ = [
     "PeriodicFormula",
     "UnitPeriodicFormula",
     "MeterTypeFormula",
+    "ConnectionCategoryFormula",
     "DayOfWeek",
     "WhenClause",
     "ScheduledFormula",

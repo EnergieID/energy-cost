@@ -110,6 +110,18 @@ class Contract(Versioned):
             raw_data = yaml.safe_load(file)
         return cls.model_validate(raw_data)
 
+    def _validate_connection_category(self, meter: Meter) -> None:
+        """Reject connection categories that the region does not declare."""
+        if meter.connection_category is None or self.region is None or self.connection_type is None:
+            return
+        regional = RegionalData.get((self.region, ConnectionType(self.connection_type)))
+        declared = regional.connection_categories
+        if declared is not None and meter.connection_category not in declared:
+            raise ValueError(
+                f"Connection category {meter.connection_category!r} is not one of the categories declared for "
+                f"region {self.region}: {sorted(declared)}."
+            )
+
     def apply(
         self,
         consumption: Meter,
@@ -120,6 +132,10 @@ class Contract(Versioned):
         binning_anchor: dt.datetime | None = None,
     ) -> pd.DataFrame:
         """Calculate the full energy bill."""
+
+        self._validate_connection_category(consumption)
+        if injection is not None:
+            self._validate_connection_category(injection)
 
         # Normalize start/end to the contract timezone up front
         if start is not None:

@@ -1,0 +1,136 @@
+# Liander netbeheer tarieven per gasmetercategorie (sjv = standaard-
+# jaarverbruik), fixed amounts per year, excl. btw. The transport fixed
+# fee is equal for all categories. Unmetered connections are not
+# included.
+# Sources: Jaarlijkse netwerkkosten gas 2025/2026,
+# https://www.liander.nl/tarieven
+- start: "2025-01-01T00:00:00+01:00"
+  fixed:
+    connection:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 49.4575
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 49.4575
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 49.4575
+        "G10":
+          period: P1Y
+          constant_cost: 93.8415
+        "G16":
+          period: P1Y
+          constant_cost: 93.8415
+        "G25":
+          period: P1Y
+          constant_cost: 144.832
+    transport_fixed:
+      period: P1Y
+      constant_cost: 17.9945
+    transport_capacity:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 51.684
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 103.368
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 206.736
+        "G10":
+          period: P1Y
+          constant_cost: 344.56
+        "G16":
+          period: P1Y
+          constant_cost: 551.296
+        "G25":
+          period: P1Y
+          constant_cost: 861.4
+    metering:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 27.083
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 27.083
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 27.083
+        "G10":
+          period: P1Y
+          constant_cost: 69.0945
+        "G16":
+          period: P1Y
+          constant_cost: 69.0945
+        "G25":
+          period: P1Y
+          constant_cost: 237.6515
+- start: "2026-01-01T00:00:00+01:00"
+  fixed:
+    connection:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 48.5815
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 48.5815
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 48.5815
+        "G10":
+          period: P1Y
+          constant_cost: 91.907
+        "G16":
+          period: P1Y
+          constant_cost: 91.907
+        "G25":
+          period: P1Y
+          constant_cost: 139.8315
+    transport_fixed:
+      period: P1Y
+      constant_cost: 17.9945
+    transport_capacity:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 62.9625
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 125.925
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 251.85
+        "G10":
+          period: P1Y
+          constant_cost: 419.75
+        "G16":
+          period: P1Y
+          constant_cost: 671.6
+        "G25":
+          period: P1Y
+          constant_cost: 1049.375
+    metering:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 27.8495
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 27.8495
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 27.8495
+        "G10":
+          period: P1Y
+          constant_cost: 71.029
+        "G16":
+          period: P1Y
+          constant_cost: 71.029
+        "G25":
+          period: P1Y
+          constant_cost: 244.2945

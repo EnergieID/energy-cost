@@ -32,6 +32,7 @@ data = RegionalData(
         minimum=0.0025,  # 2.5 kW: each monthly peak counts as at least 2.5 kW (VREG BESL-2024-41)
     ),
     timezone=_TIMEZONE,
+    energy_unit="MWh",
 )
 
 registry = {("be_flanders", ConnectionType.ELECTRICITY): data}

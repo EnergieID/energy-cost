@@ -1,0 +1,50 @@
+# Energiebelasting op elektriciteit, stapeltarief per kalenderjaar (band_period
+# P1Y). Bands in MWh/yr, rates in EUR/MWh, excl. btw.
+# Vermindering energiebelasting: fixed annual reduction per electricity
+# connection with a woonfunctie, modelled as a negative fixed cost.
+- start: "2025-01-01T00:00:00+01:00"
+  consumption:
+    excise:
+      band_period: P1Y
+      bands:
+        - up_to: 2.9
+          formula:
+            constant_cost: 101.54
+        - up_to: 10
+          formula:
+            constant_cost: 101.54
+        - up_to: 50
+          formula:
+            constant_cost: 69.37
+        - up_to: 10000
+          formula:
+            constant_cost: 38.68
+        - formula:
+            constant_cost: 3.88
+  fixed:
+    tax_reduction:
+      period: P1Y
+      constant_cost: -524.95
+- start: "2026-01-01T00:00:00+01:00"
+  consumption:
+    excise:
+      band_period: P1Y
+      bands:
+        - up_to: 2.9
+          formula:
+            constant_cost: 91.61
+        - up_to: 10
+          formula:
+            constant_cost: 91.61
+        - up_to: 50
+          formula:
+            constant_cost: 66.71
+        - up_to: 10000
+          formula:
+            constant_cost: 37.35
+        - formula:
+            constant_cost: 3.79
+  fixed:
+    tax_reduction:
+      period: P1Y
+      constant_cost: -519.80

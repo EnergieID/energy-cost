@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import datetime as dt
+from collections.abc import Generator
+from contextlib import contextmanager
 from typing import Literal
 from zoneinfo import ZoneInfo
 
@@ -9,9 +11,10 @@ import pandas as pd
 import pytest
 from pydantic import ValidationError
 
+from energy_cost.catalog import Catalog
 from energy_cost.contract import Contract, ContractHistory
 from energy_cost.data import ConnectionType, CustomerType
-from energy_cost.data.models import Supplier
+from energy_cost.data.models import RegionalData, Supplier
 from energy_cost.formula import IndexFormula, PeriodicFormula
 from energy_cost.meter import CostGroup, Meter, MeterType, PowerDirection, TariffCategory, TimeseriesFrame
 from energy_cost.tariff import Tariff
@@ -1140,3 +1143,74 @@ def test_contract_apply_with_injection_aligns_to_contract_timezone() -> None:
     n = 2976
     # n intervals × 1 MWh × 5 €/MWh
     assert result[(TariffCategory.SUPPLIER, CostGroup.INJECTION, "energy")].iloc[0] == pytest.approx(n * 5.0)
+
+
+# ---------------------------------------------------------------------------
+# Connection category validation against the region's declared categories
+# ---------------------------------------------------------------------------
+
+
+@contextmanager
+def region_registered(key: tuple[str, ConnectionType], regional: RegionalData) -> Generator[None]:
+    """Temporarily register *regional* in the active catalog's regions."""
+    Catalog.current().regions[key] = regional
+    try:
+        yield
+    finally:
+        Catalog.current().regions.pop(key, None)
+
+
+def _categorized_regional_data(categories: set[str]) -> RegionalData:
+    return RegionalData(
+        fees={},
+        distributors={},
+        taxes=Tax.model_validate([{"start": "2022-01-01T00:00:00+00:00", "default": 0.21}]),
+        timezone=dt.UTC,
+        connection_categories=categories,
+    )
+
+
+def _small_meter(value: float = 1.0, connection_category: str | None = None) -> Meter:
+    timestamps = pd.date_range("2025-01-01", periods=2, freq="15min", tz=dt.UTC)
+    return Meter(measurements=TimeseriesFrame(_consumption(timestamps, value)), connection_category=connection_category)
+
+
+def test_contract_rejects_undeclared_connection_category() -> None:
+    regional = _categorized_regional_data({"1x25A", "3x25A"})
+    with region_registered(("test_region_cat", ConnectionType.ELECTRICITY), regional):
+        contract = Contract(region="test_region_cat", connection_type="electricity")
+
+        with pytest.raises(ValueError, match="not one of the categories declared"):
+            contract.apply(_small_meter(connection_category="3x50A"))
+
+
+def test_contract_accepts_declared_connection_category() -> None:
+    regional = _categorized_regional_data({"1x25A", "3x25A"})
+    with region_registered(("test_region_cat", ConnectionType.ELECTRICITY), regional):
+        contract = Contract(region="test_region_cat", connection_type="electricity", fees=_tariff(energy_rate=10.0))
+
+        result = contract.apply(_small_meter(connection_category="3x25A"))
+
+        assert result is not None
+
+
+def test_contract_accepts_meter_without_connection_category() -> None:
+    regional = _categorized_regional_data({"1x25A"})
+    with region_registered(("test_region_cat", ConnectionType.ELECTRICITY), regional):
+        contract = Contract(region="test_region_cat", connection_type="electricity", fees=_tariff(energy_rate=10.0))
+
+        result = contract.apply(_small_meter())
+
+        assert result is not None
+
+
+def test_contract_rejects_undeclared_category_on_injection_meter() -> None:
+    regional = _categorized_regional_data({"1x25A"})
+    with region_registered(("test_region_cat", ConnectionType.ELECTRICITY), regional):
+        contract = Contract(region="test_region_cat", connection_type="electricity")
+
+        with pytest.raises(ValueError, match="not one of the categories declared"):
+            contract.apply(
+                _small_meter(connection_category="1x25A"),
+                injection=_small_meter(connection_category="3x25A"),
+            )

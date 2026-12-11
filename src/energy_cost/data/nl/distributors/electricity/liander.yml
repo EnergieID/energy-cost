@@ -1,0 +1,172 @@
+# Liander netbeheer tarieven per aansluitcategorie, bemeten
+# kleinverbruik, fixed amounts per year, excl. btw. The metering fee is
+# per meetpunt and equal for all categories. Unmetered (onbemeten)
+# categories are not included.
+# Sources: Jaarlijkse netwerkkosten stroom 2025/2026,
+# https://www.liander.nl/tarieven
+- start: "2025-01-01T00:00:00+01:00"
+  fixed:
+    connection:
+      by_connection_category:
+        "1x6A geschakeld":
+          period: P1Y
+          constant_cost: 15.0015
+        "t/m 1x10A":
+          period: P1Y
+          constant_cost: 38.9455
+        ">1x10A t/m 3x25A":
+          period: P1Y
+          constant_cost: 38.9455
+        "3x35A":
+          period: P1Y
+          constant_cost: 52.4505
+        "3x40A":
+          period: P1Y
+          constant_cost: 52.4505
+        "3x50A":
+          period: P1Y
+          constant_cost: 52.4505
+        "3x63A":
+          period: P1Y
+          constant_cost: 61.2835
+        "3x80A":
+          period: P1Y
+          constant_cost: 61.2835
+    transport_fixed:
+      by_connection_category:
+        "1x6A geschakeld":
+          period: P1Y
+          constant_cost: 0.511
+        "t/m 1x10A":
+          period: P1Y
+          constant_cost: 17.9945
+        ">1x10A t/m 3x25A":
+          period: P1Y
+          constant_cost: 17.9945
+        "3x35A":
+          period: P1Y
+          constant_cost: 17.9945
+        "3x40A":
+          period: P1Y
+          constant_cost: 17.9945
+        "3x50A":
+          period: P1Y
+          constant_cost: 17.9945
+        "3x63A":
+          period: P1Y
+          constant_cost: 17.9945
+        "3x80A":
+          period: P1Y
+          constant_cost: 17.9945
+    transport_capacity:
+      by_connection_category:
+        "1x6A geschakeld":
+          period: P1Y
+          constant_cost: 3.6135
+        "t/m 1x10A":
+          period: P1Y
+          constant_cost: 36.135
+        ">1x10A t/m 3x25A":
+          period: P1Y
+          constant_cost: 289.08
+        "3x35A":
+          period: P1Y
+          constant_cost: 1445.4
+        "3x40A":
+          period: P1Y
+          constant_cost: 1445.4
+        "3x50A":
+          period: P1Y
+          constant_cost: 2168.1
+        "3x63A":
+          period: P1Y
+          constant_cost: 2890.8
+        "3x80A":
+          period: P1Y
+          constant_cost: 3613.5
+    metering:
+      period: P1Y
+      constant_cost: 30.6235
+- start: "2026-01-01T00:00:00+01:00"
+  fixed:
+    connection:
+      by_connection_category:
+        "1x6A geschakeld":
+          period: P1Y
+          constant_cost: 16.06
+        "t/m 1x10A":
+          period: P1Y
+          constant_cost: 41.172
+        ">1x10A t/m 3x25A":
+          period: P1Y
+          constant_cost: 41.172
+        "3x35A":
+          period: P1Y
+          constant_cost: 54.8595
+        "3x40A":
+          period: P1Y
+          constant_cost: 54.8595
+        "3x50A":
+          period: P1Y
+          constant_cost: 54.8595
+        "3x63A":
+          period: P1Y
+          constant_cost: 61.8675
+        "3x80A":
+          period: P1Y
+          constant_cost: 61.8675
+    transport_fixed:
+      by_connection_category:
+        "1x6A geschakeld":
+          period: P1Y
+          constant_cost: 0.511
+        "t/m 1x10A":
+          period: P1Y
+          constant_cost: 17.9945
+        ">1x10A t/m 3x25A":
+          period: P1Y
+          constant_cost: 17.9945
+        "3x35A":
+          period: P1Y
+          constant_cost: 17.9945
+        "3x40A":
+          period: P1Y
+          constant_cost: 17.9945
+        "3x50A":
+          period: P1Y
+          constant_cost: 17.9945
+        "3x63A":
+          period: P1Y
+          constant_cost: 17.9945
+        "3x80A":
+          period: P1Y
+          constant_cost: 17.9945
+    transport_capacity:
+      by_connection_category:
+        "1x6A geschakeld":
+          period: P1Y
+          constant_cost: 3.723
+        "t/m 1x10A":
+          period: P1Y
+          constant_cost: 37.23
+        ">1x10A t/m 3x25A":
+          period: P1Y
+          constant_cost: 297.84
+        "3x35A":
+          period: P1Y
+          constant_cost: 1489.2
+        "3x40A":
+          period: P1Y
+          constant_cost: 1489.2
+        "3x50A":
+          period: P1Y
+          constant_cost: 2233.8
+        "3x63A":
+          period: P1Y
+          constant_cost: 2978.4
+        "3x80A":
+          period: P1Y
+          constant_cost: 3723.0
+    metering:
+      period: P1Y
+      constant_cost: 38.0695

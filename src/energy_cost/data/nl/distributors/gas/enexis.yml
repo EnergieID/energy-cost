@@ -1,0 +1,55 @@
+# Enexis netbeheer tarieven per gasmetercategorie (sjv = standaard-
+# jaarverbruik). Enexis publishes the total network costs incl. btw only,
+# so the excl.-btw total is the published amount divided by 1.21.
+# Sources: Maandelijkse netwerkkosten gas 2025/2026,
+# https://www.enexis.nl/tarieven
+- start: "2025-01-01T00:00:00+01:00"
+  fixed:
+    network_costs:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 143.8843
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 203.3802
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 322.3264
+        "G10":
+          period: P1Y
+          constant_cost: 542.719
+        "G16":
+          period: P1Y
+          constant_cost: 780.6281
+        "G25":
+          period: P1Y
+          constant_cost: 1262.4215
+        "G25 met EVHI":
+          period: P1Y
+          constant_cost: 2053.562
+- start: "2026-01-01T00:00:00+01:00"
+  fixed:
+    network_costs:
+      by_connection_category:
+        "G4/G6 (sjv < 500 m3)":
+          period: P1Y
+          constant_cost: 154.2479
+        "G4/G6 (sjv 500-4000 m3)":
+          period: P1Y
+          constant_cost: 220.1328
+        "G4/G6 (sjv > 4000 m3)":
+          period: P1Y
+          constant_cost: 351.9669
+        "G10":
+          period: P1Y
+          constant_cost: 595.2397
+        "G16":
+          period: P1Y
+          constant_cost: 859.0083
+        "G25":
+          period: P1Y
+          constant_cost: 1401.2727
+        "G25 met EVHI":
+          period: P1Y
+          constant_cost: 2214.562

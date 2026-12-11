@@ -1,0 +1,10 @@
+# BTW (VAT): 21% on all costs. Returned electricity carries no energy tax
+# (salderingsregeling until 2027; from 2027 the energiebelasting is charged over
+# all delivered electricity and the terugleververgoeding is tax-free) and is not
+# charged VAT, so injection is taxed at 0%.
+- start: "2022-01-01T00:00:00+01:00"
+  default: 0.21
+  rates:
+    - rate: 0.0
+      columns:
+        - ["*", "injection", "*"]
