@@ -8,12 +8,12 @@
       kind: unit_periodic
     - by_meter_type:
         default:
-          constant_cost: 269.08889999999997
+          constant_cost: 269.0889
         night_only:
-          constant_cost: 278.29769999999996
+          constant_cost: 278.2977
   consumption:
     transmission:
-      constant_cost: 25.886200000000002
+      constant_cost: 25.8862
     levies:
       constant_cost: 1.9458
     public_service_fee:
@@ -21,7 +21,7 @@
         default:
           constant_cost: 30.6959
         night_only:
-          constant_cost: 21.487099999999998
+          constant_cost: 21.4871
   fixed:
     data_management:
       period: P1Y
@@ -38,7 +38,7 @@
         default:
           constant_cost: 274.4398
         night_only:
-          constant_cost: 279.32689999999997
+          constant_cost: 279.3269
   consumption:
     transmission:
       constant_cost: 27.0335
@@ -47,7 +47,7 @@
     public_service_fee:
       by_meter_type:
         default:
-          constant_cost: 24.435399999999998
+          constant_cost: 24.4354
         night_only:
           constant_cost: 19.5483
   fixed:
