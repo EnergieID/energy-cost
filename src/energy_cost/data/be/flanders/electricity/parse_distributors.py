@@ -21,6 +21,7 @@ import argparse
 import os
 import re
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from pathlib import Path
 
 import openpyxl
@@ -123,13 +124,18 @@ def extract_tariffs(ws) -> dict:
     layout = _LAYOUTS["new"] if rows[3][13] == "Laagspanningsnet" else _LAYOUTS["old"]
     col = layout["col"]
 
-    cap_kw_year = rows[layout["row_cap"]][col]
-    kwh_net = rows[layout["row_kwh_net"]][col]
-    databeheer = rows[layout["row_databeheer"]][col]
-    odv_normaal = rows[layout["row_odv_norm"]][col]
-    odv_nacht = rows[layout["row_odv_nacht"]][col]
-    toeslagen = rows[layout["row_toeslagen"]][col]
-    max_kwh_price = rows[layout["row_max_kwh_price"]][col]
+    def cell(row: str) -> Decimal:
+        # Excel cells arrive as floats; going through str() keeps the decimal literal the sheet shows,
+        # so the sums and unit conversions below do not write binary rounding noise into the YAML.
+        return Decimal(str(rows[layout[row]][col]))
+
+    cap_kw_year = cell("row_cap")
+    kwh_net = cell("row_kwh_net")
+    databeheer = cell("row_databeheer")
+    odv_normaal = cell("row_odv_norm")
+    odv_nacht = cell("row_odv_nacht")
+    toeslagen = cell("row_toeslagen")
+    max_kwh_price = cell("row_max_kwh_price")
 
     # Convert capacity: EUR/kW/year → EUR/MW/year
     cap_per_year = cap_kw_year * 1000
@@ -142,14 +148,14 @@ def extract_tariffs(ws) -> dict:
 
     # Convert EUR/kWh → EUR/MWh
     return {
-        "capacity_per_year": cap_per_year,
-        "transmission": kwh_net * 1000,
-        "public_service_all": odv_normaal * 1000,
-        "public_service_night": odv_nacht * 1000,
-        "levies": toeslagen * 1000,
-        "databeheer": databeheer,
-        "max_capacity_normaal": max_capacity_kwh_price_normaal * 1000,
-        "max_capacity_nacht": max_capacity_kwh_price_nacht * 1000,
+        "capacity_per_year": float(cap_per_year),
+        "transmission": float(kwh_net * 1000),
+        "public_service_all": float(odv_normaal * 1000),
+        "public_service_night": float(odv_nacht * 1000),
+        "levies": float(toeslagen * 1000),
+        "databeheer": float(databeheer),
+        "max_capacity_normaal": float(max_capacity_kwh_price_normaal * 1000),
+        "max_capacity_nacht": float(max_capacity_kwh_price_nacht * 1000),
     }
 
 

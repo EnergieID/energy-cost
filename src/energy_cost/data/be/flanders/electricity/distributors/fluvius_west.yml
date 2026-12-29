@@ -3,19 +3,19 @@
     period: P1Y
     minimum:
     - capacity_based: true
-      constant_cost: 41797.318699999996
+      constant_cost: 41797.3187
       period: P1Y
       kind: unit_periodic
     - by_meter_type:
         default:
-          constant_cost: 150.85060000000001
+          constant_cost: 150.8506
         night_only:
           constant_cost: 161.9499
   consumption:
     transmission:
       constant_cost: 11.2593
     levies:
-      constant_cost: 2.1681999999999997
+      constant_cost: 2.1682
     public_service_fee:
       by_meter_type:
         default:
@@ -36,7 +36,7 @@
       kind: unit_periodic
     - by_meter_type:
         default:
-          constant_cost: 257.17819999999995
+          constant_cost: 257.1782
         night_only:
           constant_cost: 269.6937
   consumption:
@@ -64,7 +64,7 @@
       kind: unit_periodic
     - by_meter_type:
         default:
-          constant_cost: 264.42310000000003
+          constant_cost: 264.4231
         night_only:
           constant_cost: 271.0808
   consumption:
@@ -77,7 +77,7 @@
         default:
           constant_cost: 33.2887
         night_only:
-          constant_cost: 26.630999999999997
+          constant_cost: 26.631
   fixed:
     data_management:
       period: P1Y

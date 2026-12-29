@@ -36,14 +36,14 @@
       kind: unit_periodic
     - by_meter_type:
         default:
-          constant_cost: 277.81069999999994
+          constant_cost: 277.8107
         night_only:
-          constant_cost: 282.53839999999997
+          constant_cost: 282.5384
   consumption:
     transmission:
-      constant_cost: 24.863799999999998
+      constant_cost: 24.8638
     levies:
-      constant_cost: 1.3037999999999998
+      constant_cost: 1.3038
     public_service_fee:
       by_meter_type:
         default:
